@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: CLI smoke (measurement matches the recorded golden)
+        shell: bash
+        run: |
+          node dist/cli.js test/fixtures/intersample-clipper.wav --json > out.json
+          node -e "
+            const fs = require('node:fs');
+            const cli = JSON.parse(fs.readFileSync('out.json', 'utf8'));
+            const golden = JSON.parse(fs.readFileSync('test/golden/reference-parity.json', 'utf8'));
+            const entry = golden.cases.find((c) => c.id === 'intersample-clipper.wav');
+            for (const key of ['integratedLufs', 'truePeakDbtp', 'samplePeakDbfs']) {
+              if (Math.abs(cli[key] - entry.ours[key]) > 1e-3) {
+                console.error('diverged: ' + key); process.exit(1);
+              }
+            }
+            console.log('ok');
+          "
+          node dist/cli.js test/fixtures/programme-dynamic.wav --target ebu-r128 --check > /dev/null
+
+  reference-parity:
+    # Re-derives the golden against a freshly installed ffmpeg, so the parity
+    # claim is checked against the real reference rather than a committed file.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm ci
+      - run: npm run build
+      - name: measure everything again with a freshly installed ffmpeg
+        run: node scripts/verify-references.mjs --check

@@ -1,0 +1,251 @@
+{
+  "note": "Regenerate with scripts/verify-references.mjs. ffmpeg prints one decimal, so parity is asserted to ±0.1.",
+  "references": [
+    "ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers",
+    "pyloudnorm 0.2.0"
+  ],
+  "cases": [
+    {
+      "id": "3341-1",
+      "source": "generated",
+      "description": "stereo 1 kHz sine at −23 dBFS, 20 s",
+      "durationSeconds": 20,
+      "ours": {
+        "integratedLufs": -22.9933,
+        "loudnessRangeLu": 0,
+        "momentaryMaxLufs": -22.9933,
+        "shortTermMaxLufs": -22.9933,
+        "truePeakDbtp": -23,
+        "samplePeakDbfs": -23
+      },
+      "ffmpeg": {
+        "integratedLufs": -23,
+        "loudnessRangeLu": 0,
+        "truePeakDbtp": -23
+      },
+      "pyloudnorm": {
+        "integratedLufs": -23.03470631706637
+      }
+    },
+    {
+      "id": "3341-2",
+      "source": "generated",
+      "description": "stereo 1 kHz sine at −33 dBFS, 20 s",
+      "durationSeconds": 20,
+      "ours": {
+        "integratedLufs": -32.9933,
+        "loudnessRangeLu": 0,
+        "momentaryMaxLufs": -32.9933,
+        "shortTermMaxLufs": -32.9933,
+        "truePeakDbtp": -33,
+        "samplePeakDbfs": -33
+      },
+      "ffmpeg": {
+        "integratedLufs": -33,
+        "loudnessRangeLu": 0,
+        "truePeakDbtp": -33
+      },
+      "pyloudnorm": {
+        "integratedLufs": -33.034706256066485
+      }
+    },
+    {
+      "id": "3341-3",
+      "source": "generated",
+      "description": "−36 dBFS 10 s, −23 dBFS 60 s, −36 dBFS 10 s (relative gate keeps the loud part)",
+      "durationSeconds": 80,
+      "ours": {
+        "integratedLufs": -23.0139,
+        "loudnessRangeLu": 13,
+        "momentaryMaxLufs": -22.9933,
+        "shortTermMaxLufs": -22.9933,
+        "truePeakDbtp": -23,
+        "samplePeakDbfs": -23
+      },
+      "ffmpeg": {
+        "integratedLufs": -23,
+        "loudnessRangeLu": 13,
+        "truePeakDbtp": -23
+      },
+      "pyloudnorm": {
+        "integratedLufs": -23.05527789092355
+      }
+    },
+    {
+      "id": "3341-4",
+      "source": "generated",
+      "description": "−72 dBFS 10 s, −23 dBFS 60 s, −72 dBFS 10 s (absolute gate drops the quiet part)",
+      "durationSeconds": 80,
+      "ours": {
+        "integratedLufs": -23.015,
+        "loudnessRangeLu": 0,
+        "momentaryMaxLufs": -22.9933,
+        "shortTermMaxLufs": -22.9933,
+        "truePeakDbtp": -23,
+        "samplePeakDbfs": -23
+      },
+      "ffmpeg": {
+        "integratedLufs": -23,
+        "loudnessRangeLu": 0,
+        "truePeakDbtp": -23
+      },
+      "pyloudnorm": {
+        "integratedLufs": -23.056365969630132
+      }
+    },
+    {
+      "id": "3341-5",
+      "source": "generated",
+      "description": "−26 dBFS 20 s, −20 dBFS 20.1 s, −26 dBFS 20 s",
+      "durationSeconds": 60.1,
+      "ours": {
+        "integratedLufs": -22.9787,
+        "loudnessRangeLu": 6,
+        "momentaryMaxLufs": -19.9933,
+        "shortTermMaxLufs": -19.9933,
+        "truePeakDbtp": -20,
+        "samplePeakDbfs": -20
+      },
+      "ffmpeg": {
+        "integratedLufs": -23,
+        "loudnessRangeLu": 6,
+        "truePeakDbtp": -20
+      },
+      "pyloudnorm": {
+        "integratedLufs": -23.02006665326392
+      }
+    },
+    {
+      "id": "3341-6",
+      "source": "generated",
+      "description": "5.1: L/R −28 dBFS, C −24 dBFS, LFE silent, Ls/Rs −30 dBFS (surround weighting)",
+      "durationSeconds": 20,
+      "ours": {
+        "integratedLufs": -23.0163,
+        "loudnessRangeLu": 0,
+        "momentaryMaxLufs": -23.0163,
+        "shortTermMaxLufs": -23.0163,
+        "truePeakDbtp": -24,
+        "samplePeakDbfs": -24
+      },
+      "ffmpeg": {
+        "integratedLufs": -23,
+        "loudnessRangeLu": 0,
+        "truePeakDbtp": -24
+      },
+      "pyloudnorm": {
+        "unavailable": "ValueError: Audio must have five channels or less."
+      }
+    },
+    {
+      "id": "3342-1",
+      "source": "generated",
+      "description": "20 s at −20 LUFS then 20 s at −30 LUFS → 10 LU of range",
+      "durationSeconds": 40,
+      "ours": {
+        "integratedLufs": -22.5897,
+        "loudnessRangeLu": 10,
+        "momentaryMaxLufs": -19.9933,
+        "shortTermMaxLufs": -19.9933,
+        "truePeakDbtp": -20,
+        "samplePeakDbfs": -20
+      },
+      "ffmpeg": {
+        "integratedLufs": -22.6,
+        "loudnessRangeLu": 10,
+        "truePeakDbtp": -20
+      },
+      "pyloudnorm": {
+        "integratedLufs": -22.631075178828986
+      }
+    },
+    {
+      "id": "3342-2",
+      "source": "generated",
+      "description": "20 s at −20 LUFS then 20 s at −15 LUFS → 5 LU of range",
+      "durationSeconds": 40,
+      "ours": {
+        "integratedLufs": -16.8103,
+        "loudnessRangeLu": 5,
+        "momentaryMaxLufs": -14.9933,
+        "shortTermMaxLufs": -14.9933,
+        "truePeakDbtp": -15,
+        "samplePeakDbfs": -15
+      },
+      "ffmpeg": {
+        "integratedLufs": -16.8,
+        "loudnessRangeLu": 5,
+        "truePeakDbtp": -15
+      },
+      "pyloudnorm": {
+        "integratedLufs": -16.851697474750267
+      }
+    },
+    {
+      "id": "programme-dynamic.wav",
+      "source": "fixture",
+      "description": "1 ch · 44100 Hz · 8.00 s",
+      "durationSeconds": 8,
+      "ours": {
+        "integratedLufs": -23.4972,
+        "loudnessRangeLu": 1.9876,
+        "momentaryMaxLufs": -20.3662,
+        "shortTermMaxLufs": -23.52,
+        "truePeakDbtp": -11.8072,
+        "samplePeakDbfs": -11.8162
+      },
+      "ffmpeg": {
+        "integratedLufs": -23.5,
+        "loudnessRangeLu": 2,
+        "truePeakDbtp": -11.8
+      },
+      "pyloudnorm": {
+        "integratedLufs": -23.54303611143356
+      }
+    },
+    {
+      "id": "intersample-clipper.wav",
+      "source": "fixture",
+      "description": "2 ch · 48000 Hz · 1.50 s",
+      "durationSeconds": 1.5,
+      "ours": {
+        "integratedLufs": 2.2944,
+        "loudnessRangeLu": 0,
+        "momentaryMaxLufs": 2.3514,
+        "shortTermMaxLufs": null,
+        "truePeakDbtp": -0.998,
+        "samplePeakDbfs": -4.0106
+      },
+      "ffmpeg": {
+        "integratedLufs": 2.3,
+        "loudnessRangeLu": 0,
+        "truePeakDbtp": -1
+      },
+      "pyloudnorm": {
+        "integratedLufs": 2.2513198564169046
+      }
+    },
+    {
+      "id": "quiet-room.wav",
+      "source": "fixture",
+      "description": "2 ch · 48000 Hz · 3.00 s",
+      "durationSeconds": 3,
+      "ours": {
+        "integratedLufs": -27.7791,
+        "loudnessRangeLu": 0,
+        "momentaryMaxLufs": -25.3499,
+        "shortTermMaxLufs": -34.0918,
+        "truePeakDbtp": -23.8472,
+        "samplePeakDbfs": -23.8936
+      },
+      "ffmpeg": {
+        "integratedLufs": -27.8,
+        "loudnessRangeLu": 20,
+        "truePeakDbtp": -23.8
+      },
+      "pyloudnorm": {
+        "integratedLufs": -27.821257122995892
+      }
+    }
+  ]
+}
